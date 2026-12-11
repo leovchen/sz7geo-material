@@ -1,4 +1,4 @@
-/* 七上地理 · 材料问答题库（期末考试版）
+/* 七上地理 · 非选择题题库（期末考试版）
    结构：
      1  基础工具与全局数据
      2  数据懒加载（首屏只读 11KB 聚合数据）
@@ -447,11 +447,11 @@ function cardHTML(q, opt){
     var hasImg=m.imgs&&m.imgs.length;
     var hasTbl=m.tables&&m.tables.length;
     if(!hasText && !hasImg && !hasTbl) return;
-    h+='<div class="mat"><span class="mtag">材料'+matsNum(i)+'</span>';
+    h+='<div class="mat">';
     if(hasText) h+='<div class="mtext">'+splitSrc(m.text)+'</div>';
     if(hasImg){
       h+='<div class="mimgs">'+m.imgs.map(function(u){
-        return '<img src="'+u+'" alt="材料'+(i+1)+'配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+        return '<img src="'+u+'" alt="材料配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
       }).join('')+'</div>';
     }
     if(hasTbl){
