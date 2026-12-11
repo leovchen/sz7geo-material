@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
-<title>深圳七上地理 · 期末材料问答题库</title>
+<title>深圳七上地理 · 期末非选择题题库</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
@@ -267,6 +267,20 @@ html.no-serif .sh h2,html.no-serif .tc h3,html.no-serif .sec-h h2{font-family:va
 /* 题干正文加粗（不含表格文字，否则表头/单元格会糊成一片） */
 .stem>p{font-weight:700}
 .stem p{margin:0 0 9px}
+
+/* 题干内表格（dataset 里 class="qtbl"）：必须显式描边，否则浏览器渲染成无框裸表 */
+
+/* 材料题表格（class="mtbl"）显式描边 */
+.mtbl{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px;background:#fff}
+.mtbl th,.mtbl td{border:1px solid var(--line2,#cfc7b4);padding:8px 10px;text-align:left;
+  vertical-align:top;line-height:1.5;color:var(--ink2,#3b3832)}
+.mtbl th{background:#f1ecdd;font-weight:600}
+.mtbl tr:nth-child(even) td{background:#fcf9ef}
+.qtbl{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px;background:#fff}
+.qtbl th,.qtbl td{border:1px solid var(--line2,#cfc7b4);padding:8px 10px;text-align:left;
+  vertical-align:top;line-height:1.5;color:var(--ink2,#3b3832)}
+.qtbl th{background:#f1ecdd;font-weight:600}
+.qtbl tr:nth-child(even) td{background:#fcf9ef}
 .stem .passage-table{border-collapse:collapse;width:100%;margin:13px 0;font-size:13px}
 .stem .passage-table td{border:1px solid var(--line2);padding:8px 10px;vertical-align:top;line-height:1.62;font-weight:400}
 .stem .passage-table tr:first-child td{background:#f5f0e3;font-weight:600}
@@ -612,9 +626,9 @@ footer b{color:var(--ink2)}
   @page{margin:15mm 14mm}
 }
 
-/* ===== 材料问答题库 · 在选择题题库设计系统之上的扩展 ===== */
+/* ===== 非选择题题库 · 在选择题题库设计系统之上的扩展 ===== */
 
-/* 材料题卡片 */
+/* 非选择题卡片 */
 .mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   box-shadow:var(--shadow);padding:26px 28px 22px;margin-bottom:16px}
 .mhead{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
@@ -708,7 +722,7 @@ footer b{color:var(--ink2)}
 /* 底部操作条 */
 .mact{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
 
-/* 材料题未配图说明 */
+/* 非选择题未配图说明 */
 .noimg{background:var(--card2);border:1px dashed var(--line2);border-radius:9px;
   padding:11px 14px;font-size:13px;color:var(--ink3);line-height:1.8;margin:12px 0}
 
@@ -930,9 +944,9 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 
 </style>
 <style>
-/* ===== 材料问答题库 · 在选择题题库设计系统之上的扩展 ===== */
+/* ===== 非选择题题库 · 在选择题题库设计系统之上的扩展 ===== */
 
-/* 材料题卡片 */
+/* 非选择题卡片 */
 .mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   box-shadow:var(--shadow);padding:26px 28px 22px;margin-bottom:16px}
 .mhead{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
@@ -1026,7 +1040,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 /* 底部操作条 */
 .mact{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
 
-/* 材料题未配图说明 */
+/* 非选择题未配图说明 */
 .noimg{background:var(--card2);border:1px dashed var(--line2);border-radius:9px;
   padding:11px 14px;font-size:13px;color:var(--ink3);line-height:1.8;margin:12px 0}
 
@@ -1519,9 +1533,9 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
     <div class="hero-main">
       <div class="tags">
         <span class="tg red">期末考试版</span>
-        <span class="tg out">材料题</span><span class="tg out">综合题</span><span class="tg out">读图分析</span>
+        <span class="tg out">非选择题</span><span class="tg out">综合题</span><span class="tg out">读图分析</span>
       </div>
-      <h1><span class="ln"><span class="nw">深圳七上地理真题</span><em>材料问答题库</em></span></h1>
+      <h1><span class="ln"><span class="nw">深圳七上地理真题</span><em>非选择题题库</em></span></h1>
       <p class="sub" id="heroSub">载入中…</p>
       <div class="cta">
         <button class="btn pri" onclick="startSeq()">全题库顺序刷题</button>
@@ -1554,7 +1568,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
       <button class="mode" onclick="startRandom()">
         <span class="ser">02</span><span class="idx">快速自测</span>
         <h3>随机练习</h3>
-        <p>全库随机抽一组材料题，练完可继续下一组，保持考前手感。</p>
+        <p>全库随机抽一组非选择题，练完可继续下一组，保持考前手感。</p>
         <div class="mt"><i>全库随机</i><i id="m2n">0 组</i></div>
         <span class="go">开始练习 →</span>
       </button>
@@ -1568,7 +1582,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
       <button class="mode" onclick="startStage('期末')">
         <span class="ser">04</span><span class="idx">期末专场</span>
         <h3>期末真题</h3>
-        <p>只做期末卷的材料题，按学期末考试的要求练整卷节奏。</p>
+        <p>只做期末卷的非选择题，按学期末考试的要求练整卷节奏。</p>
         <div class="mt"><i id="m4n">0 组</i><i>期末卷</i></div>
         <span class="go">开始练习 →</span>
       </button>
@@ -1613,7 +1627,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   <!-- 02 名校真题精选 -->
   <div class="sec">
     <div class="sh"><span class="sn">02</span><h2>名校真题精选</h2><span class="rt" onclick="openSchoolList()">查看全部 →</span></div>
-    <p class="ssub">深圳各校校卷与区统考，按材料题量排序。</p>
+    <p class="ssub">深圳各校校卷与区统考，按非选择题量排序。</p>
     <div class="g4" id="schoolGrid"></div>
   </div>
 
@@ -1626,7 +1640,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 
   <!-- 04 高频考点柱状图 -->
   <div class="sec">
-    <div class="sh"><span class="sn">04</span><h2>材料题高频考点 TOP 10</h2><span class="rt">按考查组数</span></div>
+    <div class="sh"><span class="sn">04</span><h2>非选择题高频考点 TOP 10</h2><span class="rt">按考查组数</span></div>
     <p class="ssub">出现越多，越是必考。点考点直接进入专项。</p>
     <div class="ranks" id="rankList"></div>
   </div>
@@ -1639,7 +1653,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   </div>
 
   <footer>
-    <b>数据来源</b>：用户本地真题集（2017—2026 学年）。含深圳各区统考与名校校卷的七上期末非选择题；另收佛山、广州、江门、清远、揭阳、汕头、汕尾、肇庆、阳江 9 市的期末卷，合计 80 组材料题、318 个小问。<br>
+    <b>数据来源</b>：用户本地真题集（2017—2026 学年）。含深圳各区统考与名校校卷的七上期末非选择题；另收佛山、广州、江门、清远、揭阳、汕头、汕尾、肇庆、阳江 9 市的期末卷，合计 80 组非选择题、318 个小问。<br>
     <b>说明</b>：材料、设问、参考答案与解析均取自原卷解析版，未改写；原卷未附答案的如实标注。<br>
     <b>使用</b>：练习进度、自评与待复习标记保存在本机浏览器，离线可用；清除浏览器数据会重置。
   </footer>
@@ -1661,7 +1675,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   <button class="back" onclick="goBack()">返回上一层</button>
   <div class="sec" style="margin-top:4px">
     <div class="sh"><span class="sn">01</span><h2>名校真题</h2><span class="rt" id="schoolTotal"></span></div>
-    <p class="ssub">点校名进入该校全部材料题，按课时先后排列。</p>
+    <p class="ssub">点校名进入该校全部非选择题，按课时先后排列。</p>
     <div id="schoolAll"></div>
   </div>
 </div>
@@ -1671,7 +1685,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   <button class="back" onclick="goBack()">返回上一层</button>
   <div class="sec" style="margin-top:4px">
     <div class="sh"><span class="sn">01</span><h2>外地真题</h2><span class="rt" id="cityTotal"></span></div>
-    <p class="ssub">广东省内其他地市的七上材料题，按地市归集，可用来对照深圳卷的设问差异。</p>
+    <p class="ssub">广东省内其他地市的七上非选择题，按地市归集，可用来对照深圳卷的设问差异。</p>
     <div id="cityAll"></div>
   </div>
 </div>
@@ -1735,7 +1749,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
     </div>
     <p class="ssub">点「导出 PDF」会打开打印对话框，选择「目标：另存为 PDF」即可得到一份干净的讲义；建议在「更多设置」里勾选「背景图形」以保留色块。</p>
   </div>
-  <div class="hb" id="hbBody" data-static="1"><div class="hbintro"><p class="ssub">基于深圳 57 组期末非选择题规律提炼 · 覆盖湘教版（2024）全册 16 节</p><div class="stats"><div class="st"><div class="n">80</div><div class="l">组材料题提炼</div></div><div class="st"><div class="n">318</div><div class="l">小问逐问拆解</div></div><div class="st"><div class="n">8</div><div class="l">大题型模板</div></div><div class="st"><div class="n">80</div><div class="l">组配图/表格题</div></div></div></div><div class="hbtoc"><a href="javascript:void(0)" onclick="hbJump('1')"><span class="n">第1章</span><span>读题技巧</span></a><a href="javascript:void(0)" onclick="hbJump('2')"><span class="n">第2章</span><span>读材料</span></a><a href="javascript:void(0)" onclick="hbJump('3')"><span class="n">第3章</span><span>急救指南</span></a><a href="javascript:void(0)" onclick="hbJump('4')"><span class="n">第4章</span><span>读图技巧</span></a><a href="javascript:void(0)" onclick="hbJump('5')"><span class="n">第5章</span><span>出图意图</span></a><a href="javascript:void(0)" onclick="hbJump('6')"><span class="n">第6章</span><span>材料关系</span></a><a href="javascript:void(0)" onclick="hbJump('7')"><span class="n">第7章</span><span>八大题型模板</span></a><a href="javascript:void(0)" onclick="hbJump('8')"><span class="n">第8章</span><span>得分点精算</span></a><a href="javascript:void(0)" onclick="hbJump('9')"><span class="n">第9章</span><span>抢分技巧</span></a><a href="javascript:void(0)" onclick="hbJump('10')"><span class="n">第10章</span><span>高频考点</span></a></div><div class="hb"><div class="hbch" id="hbch-1"><h3><span class="no">第1章</span>读题技巧：审题的黄金三步</h3>
+  <div class="hb" id="hbBody" data-static="1"><div class="hbintro"><p class="ssub">基于深圳 57 组期末非选择题规律提炼 · 覆盖湘教版（2024）全册 16 节</p><div class="stats"><div class="st"><div class="n">80</div><div class="l">组非选择题提炼</div></div><div class="st"><div class="n">318</div><div class="l">小问逐问拆解</div></div><div class="st"><div class="n">8</div><div class="l">大题型模板</div></div><div class="st"><div class="n">80</div><div class="l">组配图/表格题</div></div></div></div><div class="hbtoc"><a href="javascript:void(0)" onclick="hbJump('1')"><span class="n">第1章</span><span>读题技巧</span></a><a href="javascript:void(0)" onclick="hbJump('2')"><span class="n">第2章</span><span>读材料</span></a><a href="javascript:void(0)" onclick="hbJump('3')"><span class="n">第3章</span><span>急救指南</span></a><a href="javascript:void(0)" onclick="hbJump('4')"><span class="n">第4章</span><span>读图技巧</span></a><a href="javascript:void(0)" onclick="hbJump('5')"><span class="n">第5章</span><span>出图意图</span></a><a href="javascript:void(0)" onclick="hbJump('6')"><span class="n">第6章</span><span>材料关系</span></a><a href="javascript:void(0)" onclick="hbJump('7')"><span class="n">第7章</span><span>八大题型模板</span></a><a href="javascript:void(0)" onclick="hbJump('8')"><span class="n">第8章</span><span>得分点精算</span></a><a href="javascript:void(0)" onclick="hbJump('9')"><span class="n">第9章</span><span>抢分技巧</span></a><a href="javascript:void(0)" onclick="hbJump('10')"><span class="n">第10章</span><span>高频考点</span></a></div><div class="hb"><div class="hbch" id="hbch-1"><h3><span class="no">第1章</span>读题技巧：审题的黄金三步</h3>
 <p class="lead">深圳地理卷非选择题通常 2 大题、共 25 分，每题 4—5 小问、6—8 分。分值小、问数多，意味着每一问都必须踩到点子上，审题一旦偏，整问零分。</p>
 <h4>第一步：先读设问，带着问题读材料</h4>
 <p><b>正确姿势：</b>先把 4—5 个小问扫一遍，圈出每问的动词与限定词，再回头读材料与图。<b>错误姿势：</b>先通读材料再逐个找答案，往往读到后半段已忘了前半段的数据。</p>
@@ -1751,7 +1765,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 <h4>第三步：按分值决定点数</h4>
 <p>2 分写 1 点（或 2 个短句）；4 分写 2 点；6 分写 3 点。设问写明「至少答两点」时，宁多写一点，不要少写。空白一定 0 分，多写不扣分。</p>
 </div><div class="hbch" id="hbch-2"><h3><span class="no">第2章</span>读材料：三类材料三种读法</h3>
-<p class="lead">地理材料题的材料分三类：文字材料、图像材料、表格数据。读法各不相同，混着读就会漏信息。</p>
+<p class="lead">地理非选择题的材料分三类：文字材料、图像材料、表格数据。读法各不相同，混着读就会漏信息。</p>
 <h4>文字材料：只找「条件」与「结论」</h4>
 <p>文字材料通常给的是背景与条件，有效信息集中在三类句子上：<span class="hl">气候条件句</span>（温度区间、降水量、季节分配）、<span class="hl">生产条件句</span>（技术、市场、交通、劳动力）、<span class="hl">变化描述句</span>（面积扩大、水位上升、人口增加）。读到这三类句子立刻划线，它们几乎必进答案。</p>
 <div class="tip"><b>深圳卷典型：</b>「茶树生长最适温度 20℃—25℃，需水量较大」——这句话同时给了热量与水分两个答题抓手，第（2）问「分析种植茶树的优势气候条件」直接从它展开。</div>
