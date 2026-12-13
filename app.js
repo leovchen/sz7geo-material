@@ -662,6 +662,20 @@ function ansHTML(q){
   var ans=String(q.ans||'').trim(), exp=String(q.exp||'').trim();
   var aParts=splitBySub(ans), eParts=splitBySub(exp), subs=q.subs||[], h='';
 
+  /* 逐问答案/解析优先直接取 subs（每个小问自带 ans/exp），不依赖组级 ans 的编号格式。
+     旧卷组级 ans 常写成「①. 北 ②. 中…」圈号，splitBySub 只认（1）括号号，拆不出多段，
+     会导致「有解析却显示不出来」。subs 完整时一律走逐问渲染。 */
+  if(subs.length && subs.some(function(s){ return (s.ans||'').trim()||(s.exp||'').trim(); })){
+    subs.forEach(function(s){
+      var e=(s.exp||'').trim(), a=(s.ans||'').trim();
+      h+='<div class="qblock">'+
+         '<div class="qans"><div class="qn">第 '+(s.no||'')+' 问 答案</div><div class="qt">'+esc(a||'见解析')+'</div></div>';
+      if(e) h+='<div class="mexp"><span class="eh">第 '+(s.no||'')+' 问 解析</span><div class="eb">'+esc(e)+'</div></div>';
+      h+='</div>';
+    });
+    return h;
+  }
+
   if(aParts.length>1 && subs.length && subs.some(function(s){ return (s.exp||'').trim(); })){
     aParts.forEach(function(p){
       h+='<div class="qblock">'+
