@@ -37,7 +37,8 @@ var DATA_READY=false, _dataP=null;
    所以这里用 fetch + 间接 eval 并行拉取，代码里只有 window.MD_n=[...] 赋值，安全。 */
 function loadScript(src,tries){
   tries=tries||0;
-  var url=src+(tries?'?r='+tries:'');
+  var base=(tries===0)?cdnUrl(src):src;   /* 首次走境内CDN，失败重试回退同源 */
+  var url=base+(tries?'?r='+tries:'');
   return fetch(url,{cache:'force-cache'}).then(function(r){
     if(!r.ok) throw new Error(r.status+' '+src);
     return r.text();
@@ -438,7 +439,8 @@ function cardHTML(q, opt){
 
   var srcLabel=esc((q.paper||'本题')+' 第'+(q.num||'')+'题');
   function tblHTML(t){
-    return String(t||'').replace(/<img(?![^>]*\balt\s*=)/gi,'<img alt="表格配图 · '+srcLabel+'"');
+    var s=String(t||'').replace(/<img(?![^>]*\balt\s*=)/gi,'<img alt="表格配图 · '+srcLabel+'"');
+    return s.replace(/(\bsrc=")(images\/[^"]+)(")/g,function(_,a,u,b){return a+imgUrl(u)+b;});
   }
 
   var renderedTbl={}, renderedTblKeys=[];
@@ -451,7 +453,7 @@ function cardHTML(q, opt){
     if(hasText) h+='<div class="mtext">'+splitSrc(m.text)+'</div>';
     if(hasImg){
       h+='<div class="mimgs">'+m.imgs.map(function(u){
-        return '<img src="'+u+'" alt="材料配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+        return '<img src="'+imgUrl(u)+'" alt="材料配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
       }).join('')+'</div>';
     }
     if(hasTbl){
@@ -481,7 +483,7 @@ function cardHTML(q, opt){
   var rest=(q.imgs||[]).filter(function(u){ return !used[u] && !used[u.replace(/^images\//,'')]; });
   if(rest.length){
     h+='<div class="qimgs">'+rest.map(function(u){
-      return '<img src="'+u+'" alt="题目配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+      return '<img src="'+imgUrl(u)+'" alt="题目配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
     }).join('')+'</div>';
   }
 
