@@ -1,4 +1,4 @@
-const BUILD = 'v13';
+const BUILD = 'v14';
 /* install 不做任何网络预缓存：GH Pages 的 index.html 首字节动辄数秒，
    若放进 waitUntil 会把 SW 卡在 installing、二次访问缓存永远不生效。
    导航壳改由 fetch 拦截时在后台写入缓存，install 本身瞬时完成。 */
@@ -17,6 +17,22 @@ self.addEventListener('fetch', e=>{
   const req=e.request;
   if(req.method!=='GET') return;
   const u=new URL(req.url);
+  /* gcore CDN 题图：缓存优先。此前 SW 对跨域请求直接 return，
+     每张图每次都要重新走网络（实测单图 0.7–2.4s，同源最坏 18s），
+     二次访问和重复做题都慢。这里把 CDN 图片纳入 SW 缓存。 */
+  if(u.hostname==='gcore.jsdelivr.net' && /\.(webp|png|jpe?g|gif)$/i.test(u.pathname)){
+    e.respondWith(caches.match(req,{ignoreVary:true}).then(function(hit){
+      if(hit) return hit;
+      return fetch(req).then(function(r){
+        /* 跨域 <img> 是 no-cors，response.type 为 opaque，同样可缓存 */
+        if(r && (r.ok || r.type==='opaque')){
+          var cp=r.clone(); caches.open(BUILD).then(function(c){ c.put(req,cp); });
+        }
+        return r;
+      }).catch(function(){ return hit || fetch(req); });
+    }));
+    return;
+  }
   if(u.origin!==location.origin) return;
   /* 导航请求：网络优先，成功则后台回填首页壳（install 不再预缓存），
      离线回退缓存首页 */
