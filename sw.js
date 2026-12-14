@@ -1,11 +1,7 @@
-const BUILD = 'v11';
+const BUILD = 'v12';
 /* 只预缓存"应用外壳"+ 21KB 索引。详情分片按需加载后再缓存，
    首屏不抢带宽，进练习也只等当前题所在片 */
-const CORE = [
-  "./","index.html","app.js",
-  "data/mmeta.js","data/mlesson.js","data/magg.js",
-  "data/mindex.js","images/cover.webp"
-];
+const CORE = ["./","index.html"];
 /* hb.js（手册正文 16KB）属"内容型"脚本：命中缓存直接用，不再每次回源。 */
 const CONTENT_SCRIPTS = [];
 self.addEventListener('install', e=>{
