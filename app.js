@@ -422,6 +422,21 @@ function hbFromHome(no){
   setTimeout(function(){ hbJump(no); },280);
 }
 
+/* 图片预热：练习一次只渲染一题，进入当前题时顺带把下一题的配图
+   放进浏览器 HTTP 缓存，点「下一题」时图片直接命中缓存，不再等网络。 */
+function warmImages(q){
+  if(!q) return;
+  var urls=[];
+  function add(u){ if(u && urls.indexOf(u)<0 && urls.length<8) urls.push(u); }
+  (q.mats||[]).forEach(function(m){ (m.imgs||[]).forEach(add); });
+  (q.tables||[]).forEach(function(t){
+    var html=String(t||''), re=/<img[^>]*src="(images\/[^"]+)"/g, mm;
+    while((mm=re.exec(html))) add(mm[1]);
+  });
+  (q.imgs||[]).forEach(add);
+  urls.forEach(function(u){ var im=new Image(); im.decoding='async'; im.src=imgUrl(u); });
+}
+
 /* ===================== 5 题目卡片 ===================== */
 function cardHTML(q, opt){
   opt=opt||{};
@@ -453,7 +468,7 @@ function cardHTML(q, opt){
     if(hasText) h+='<div class="mtext">'+splitSrc(m.text)+'</div>';
     if(hasImg){
       h+='<div class="mimgs">'+m.imgs.map(function(u){
-        return '<img src="'+imgUrl(u)+'" alt="材料配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+        return '<img src="'+imgUrl(u)+'" alt="材料配图 · '+srcLabel+'" loading="lazy" decoding="async" data-zoom="1">';
       }).join('')+'</div>';
     }
     if(hasTbl){
@@ -483,7 +498,7 @@ function cardHTML(q, opt){
   var rest=(q.imgs||[]).filter(function(u){ return !used[u] && !used[u.replace(/^images\//,'')]; });
   if(rest.length){
     h+='<div class="qimgs">'+rest.map(function(u){
-      return '<img src="'+imgUrl(u)+'" alt="题目配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+      return '<img src="'+imgUrl(u)+'" alt="题目配图 · '+srcLabel+'" loading="lazy" decoding="async" data-zoom="1">';
     }).join('')+'</div>';
   }
 
@@ -1007,6 +1022,9 @@ function renderQ(){
     };
     if(im.complete&&im.naturalWidth) fit(); else im.addEventListener('load',fit,{once:true});
   });
+  /* 预热当前题 + 下一题配图：当前题表格内嵌图/视口外图也一并进缓存 */
+  warmImages(q);
+  if(QZ.i+1<QZ.list.length) warmImages(QZ.list[QZ.i+1]);
   window.scrollTo(0,0);
   persistSess();
 }
