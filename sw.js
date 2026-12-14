@@ -1,13 +1,12 @@
-const BUILD = 'v12';
-/* 只预缓存"应用外壳"+ 21KB 索引。详情分片按需加载后再缓存，
-   首屏不抢带宽，进练习也只等当前题所在片 */
-const CORE = ["./","index.html"];
+const BUILD = 'v13';
+/* install 不做任何网络预缓存：GH Pages 的 index.html 首字节动辄数秒，
+   若放进 waitUntil 会把 SW 卡在 installing、二次访问缓存永远不生效。
+   导航壳改由 fetch 拦截时在后台写入缓存，install 本身瞬时完成。 */
+const CORE = [];
 /* hb.js（手册正文 16KB）属"内容型"脚本：命中缓存直接用，不再每次回源。 */
 const CONTENT_SCRIPTS = [];
 self.addEventListener('install', e=>{
-  e.waitUntil(caches.open(BUILD)
-    .then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>0))))
-    .then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(BUILD).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate', e=>{
   e.waitUntil(caches.keys()
@@ -19,9 +18,13 @@ self.addEventListener('fetch', e=>{
   if(req.method!=='GET') return;
   const u=new URL(req.url);
   if(u.origin!==location.origin) return;
-  /* 导航请求：网络优先，离线回退缓存首页 */
+  /* 导航请求：网络优先，成功则后台回填首页壳（install 不再预缓存），
+     离线回退缓存首页 */
   if(req.mode==='navigate'){
-    e.respondWith(fetch(req).catch(()=>caches.match('index.html')));
+    e.respondWith(fetch(req).then(function(r){
+      if(r && r.ok){ var cp=r.clone(); caches.open(BUILD).then(function(c){ c.put('./',cp); c.put('index.html',cp.clone()); }); }
+      return r;
+    }).catch(function(){ return caches.match('index.html') || caches.match('./'); }));
     return;
   }
   /* 脚本/页面：网络优先，后台回填缓存。避免旧 app.js 被缓存后永不更新，
